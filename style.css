@@ -1,0 +1,802 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: white;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background:
+        linear-gradient(
+            135deg,
+            #05000d,
+            #12001f,
+            #001323,
+            #1c0018,
+            #05000d
+        );
+
+    background-size: 500% 500%;
+
+    animation:
+        backgroundAnimation 18s ease infinite;
+}
+
+
+/* =================================
+   FOND PRINCIPAL
+================================= */
+
+@keyframes backgroundAnimation {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    25% {
+        background-position: 50% 100%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    75% {
+        background-position: 50% 0%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* =================================
+   BROUILLARDS COLORÉS
+================================= */
+
+.colorFog {
+
+    position: fixed;
+
+    width: 55vw;
+    height: 55vw;
+
+    min-width: 350px;
+    min-height: 350px;
+
+    border-radius: 50%;
+
+    filter: blur(90px);
+
+    opacity: 0.28;
+
+    pointer-events: none;
+
+    z-index: -5;
+
+    mix-blend-mode: screen;
+}
+
+
+/* Brouillard violet */
+
+.fog1 {
+
+    top: -20%;
+    left: -15%;
+
+    background:
+        radial-gradient(
+            circle,
+            #b000ff 0%,
+            #6500ff 30%,
+            transparent 70%
+        );
+
+    animation:
+        fogAnimation1 18s ease-in-out infinite alternate;
+}
+
+
+/* Brouillard bleu */
+
+.fog2 {
+
+    top: 20%;
+    right: -20%;
+
+    background:
+        radial-gradient(
+            circle,
+            #008cff 0%,
+            #00d9ff 30%,
+            transparent 70%
+        );
+
+    animation:
+        fogAnimation2 22s ease-in-out infinite alternate;
+}
+
+
+/* Brouillard rose */
+
+.fog3 {
+
+    bottom: -30%;
+    left: 20%;
+
+    background:
+        radial-gradient(
+            circle,
+            #ff008c 0%,
+            #ff0062 30%,
+            transparent 70%
+        );
+
+    animation:
+        fogAnimation3 25s ease-in-out infinite alternate;
+}
+
+
+/* Mouvement brouillard 1 */
+
+@keyframes fogAnimation1 {
+
+    0% {
+
+        transform:
+            translate(
+                0,
+                0
+            )
+            scale(1);
+
+        filter:
+            blur(90px)
+            hue-rotate(0deg);
+    }
+
+    50% {
+
+        transform:
+            translate(
+                30vw,
+                25vh
+            )
+            scale(1.25);
+
+        filter:
+            blur(110px)
+            hue-rotate(80deg);
+    }
+
+    100% {
+
+        transform:
+            translate(
+                10vw,
+                60vh
+            )
+            scale(1.05);
+
+        filter:
+            blur(100px)
+            hue-rotate(160deg);
+    }
+}
+
+
+/* Mouvement brouillard 2 */
+
+@keyframes fogAnimation2 {
+
+    0% {
+
+        transform:
+            translate(
+                0,
+                0
+            )
+            scale(1);
+
+        filter:
+            blur(100px)
+            hue-rotate(0deg);
+    }
+
+    50% {
+
+        transform:
+            translate(
+                -30vw,
+                15vh
+            )
+            scale(1.3);
+
+        filter:
+            blur(120px)
+            hue-rotate(100deg);
+    }
+
+    100% {
+
+        transform:
+            translate(
+                -15vw,
+                -30vh
+            )
+            scale(0.9);
+
+        filter:
+            blur(90px)
+            hue-rotate(200deg);
+    }
+}
+
+
+/* Mouvement brouillard 3 */
+
+@keyframes fogAnimation3 {
+
+    0% {
+
+        transform:
+            translate(
+                0,
+                0
+            )
+            scale(1);
+
+        filter:
+            blur(100px)
+            hue-rotate(0deg);
+    }
+
+    50% {
+
+        transform:
+            translate(
+                25vw,
+                -35vh
+            )
+            scale(1.35);
+
+        filter:
+            blur(120px)
+            hue-rotate(120deg);
+    }
+
+    100% {
+
+        transform:
+            translate(
+                -25vw,
+                -15vh
+            )
+            scale(1.05);
+
+        filter:
+            blur(100px)
+            hue-rotate(240deg);
+    }
+}
+
+
+/* =================================
+   PARTICULES
+================================= */
+
+#particles {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+.particle {
+
+    position: absolute;
+
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    opacity: 0.45;
+
+    box-shadow:
+        0 0 8px white;
+
+    animation:
+        particleAnimation linear infinite;
+}
+
+
+@keyframes particleAnimation {
+
+    0% {
+
+        transform:
+            translate3d(
+                0,
+                110vh,
+                0
+            )
+            scale(0.5);
+
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.6;
+    }
+
+    80% {
+        opacity: 0.6;
+    }
+
+    100% {
+
+        transform:
+            translate3d(
+                100px,
+                -10vh,
+                0
+            )
+            scale(1.2);
+
+        opacity: 0;
+    }
+}
+
+
+/* =================================
+   RESET
+================================= */
+
+#resetBtn {
+
+    position: fixed;
+
+    top: 18px;
+    left: 18px;
+
+    z-index: 1000;
+
+    padding:
+        11px 17px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.25);
+
+    border-radius: 14px;
+
+    color: white;
+
+    background:
+        rgba(255,255,255,0.10);
+
+    backdrop-filter:
+        blur(15px);
+
+    -webkit-backdrop-filter:
+        blur(15px);
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 25px
+        rgba(0,0,0,0.25);
+
+    opacity: 1;
+
+    pointer-events: auto;
+
+    transition:
+        transform 0.2s,
+        background 0.2s;
+}
+
+
+#resetBtn:hover {
+
+    transform:
+        scale(1.07);
+
+    background:
+        rgba(255,255,255,0.18);
+}
+
+
+#resetBtn:active {
+
+    transform:
+        scale(0.94);
+}
+
+
+/* =================================
+   CONTENU
+================================= */
+
+main {
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding:
+        90px 15px 120px;
+}
+
+
+/* =================================
+   BOUTON ÉLOOOOOONA
+================================= */
+
+#startBtn {
+
+    padding:
+        22px 45px;
+
+    border: none;
+
+    border-radius: 22px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            120deg,
+            #ff008c,
+            #8a2be2,
+            #0077ff,
+            #00d9ff,
+            #ff008c
+        );
+
+    background-size:
+        300% 300%;
+
+    font-size:
+        clamp(22px, 5vw, 32px);
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 25px
+        rgba(255,0,180,0.5),
+
+        0 0 70px
+        rgba(80,0,255,0.25);
+
+    animation:
+        buttonColors 5s ease infinite,
+        buttonFloat 3s ease-in-out infinite;
+
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s;
+}
+
+
+#startBtn:hover {
+
+    transform:
+        scale(1.08);
+
+    box-shadow:
+        0 0 40px
+        rgba(255,0,200,0.7),
+
+        0 0 90px
+        rgba(0,150,255,0.35);
+}
+
+
+#startBtn:active {
+
+    transform:
+        scale(0.94);
+}
+
+
+@keyframes buttonColors {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+@keyframes buttonFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-8px);
+    }
+}
+
+
+/* =================================
+   CARTE MESSAGE
+================================= */
+
+#messageCard {
+
+    display: none;
+
+    width: 100%;
+
+    max-width: 850px;
+
+    padding:
+        45px 40px 70px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(255,255,255,0.065);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.16);
+
+    box-shadow:
+
+        0 0 50px
+        rgba(130,0,255,0.18),
+
+        inset 0 0 40px
+        rgba(255,255,255,0.025);
+
+    backdrop-filter:
+        blur(20px);
+
+    -webkit-backdrop-filter:
+        blur(20px);
+
+    animation:
+        cardAppear 0.7s ease;
+}
+
+
+@keyframes cardAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px)
+            scale(0.96);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =================================
+   TEXTE
+================================= */
+
+#text {
+
+    text-align: left;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: break-word;
+
+    font-size:
+        clamp(19px, 3vw, 27px);
+
+    line-height: 1.75;
+
+    letter-spacing:
+        0.2px;
+
+    text-shadow:
+        0 0 10px
+        rgba(255,255,255,0.12);
+}
+
+
+/* =================================
+   SECRET
+================================= */
+
+#secretBtn {
+
+    display: none;
+
+    margin:
+        70px auto 0;
+
+    padding:
+        17px 30px;
+
+    border: none;
+
+    border-radius: 18px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            120deg,
+            #ff006e,
+            #7b00ff,
+            #0077ff,
+            #00c6ff,
+            #ff006e
+        );
+
+    background-size:
+        300% 300%;
+
+    font-size: 19px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 25px
+        rgba(200,0,255,0.5);
+
+    animation:
+        secretColors 5s ease infinite;
+
+    transition:
+        transform 0.2s;
+}
+
+
+#secretBtn:hover {
+
+    transform:
+        scale(1.07);
+}
+
+
+#secretBtn:active {
+
+    transform:
+        scale(0.94);
+}
+
+
+@keyframes secretColors {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 600px) {
+
+    main {
+
+        align-items: center;
+
+        padding:
+            80px 12px 100px;
+    }
+
+
+    #messageCard {
+
+        padding:
+            35px 22px 55px;
+
+        border-radius: 24px;
+    }
+
+
+    #text {
+
+        font-size: 20px;
+
+        line-height: 1.7;
+    }
+
+
+    #resetBtn {
+
+        top: 12px;
+        left: 12px;
+
+        padding:
+            9px 13px;
+
+        font-size: 12px;
+    }
+
+
+    #startBtn {
+
+        padding:
+            19px 28px;
+
+        font-size: 22px;
+    }
+
+
+    #secretBtn {
+
+        font-size: 17px;
+
+        padding:
+            15px 22px;
+    }
+}
